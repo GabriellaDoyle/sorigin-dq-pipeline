@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+output/*.csv
+output/*.json
+.DS_Store
+.vscode/
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
