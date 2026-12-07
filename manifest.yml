@@ -1,0 +1,27 @@
+# SAP BTP Cloud Foundry deployment manifest
+# ------------------------------------------
+# Deploys the data quality dashboard as a Python app on the Cloud Foundry
+# runtime of SAP Business Technology Platform.
+#
+# Deploy with:
+#   cf login -a <api-endpoint> -o <org> -s <space>
+#   cf push
+#
+# The Python buildpack reads requirements.txt and runs the command below.
+---
+applications:
+  - name: sorigin-dq-dashboard
+    memory: 512M
+    disk_quota: 1G
+    instances: 1
+    buildpacks:
+      - python_buildpack
+    command: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    env:
+      # Keep Streamlit quiet and production-friendly on BTP.
+      STREAMLIT_SERVER_ENABLE_CORS: "false"
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    health-check-type: http
+    health-check-http-endpoint: /healthz
+    routes:
+      - route: sorigin-dq-dashboard.cfapps.eu10.hana.ondemand.com

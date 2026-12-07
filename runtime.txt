@@ -1,0 +1,2 @@
+# Python runtime version pinned for the Cloud Foundry Python buildpack.
+python-3.11.x
